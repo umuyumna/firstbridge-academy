@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>First Bridge Academy — Learn, Grow, Connect</title>
+  <meta name="description" content="First Bridge Academy: practical, friendly courses for girls, teens and adults. Join coding, digital skills, and special needs education programs." />
+
+  <style>
+    /* Reset + base */
+    :root{--green:#0f9d58;--gold:#d4af37;--bg:#f7fafc;--muted:#6b7280;--card:#ffffff}
+    *{box-sizing:border-box}html,body{height:100%}body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;line-height:1.45;background:linear-gradient(180deg,#fbfdff 0%, #f7fafc 100%);color:#0f172a;margin:0}
+    a{color:inherit}
+    .container{width:min(1100px,92%);margin:0 auto}
+
+    /* Navigation */
+    header{backdrop-filter: blur(6px);position:sticky;top:12px;z-index:40}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px;border-radius:14px}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo .mark{width:48px;height:48px;background:conic-gradient(from 200deg,var(--green),#4caf50 40%,var(--gold));border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:700}
+    nav ul{display:flex;gap:14px;align-items:center;margin:0;padding:0;list-style:none}
+    .cta{background:var(--green);color:#fff;padding:9px 14px;border-radius:10px;font-weight:600;box-shadow:0 6px 18px rgba(15,157,88,0.12);border:none;cursor:pointer}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:48px 0}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.75),rgba(255,255,255,0.6));border-radius:18px;padding:28px;box-shadow:0 20px 40px rgba(2,6,23,0.06)}
+    h1{font-size:28px;margin:0 0 10px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+
+    .stats{display:flex;gap:12px;margin-top:14px}
+    .stat{background:rgba(15,157,88,0.06);padding:10px 12px;border-radius:10px;font-weight:700;color:var(--green)}
+
+    /* Cards */
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:22px}
+    .card{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 9px 22px rgba(2,6,23,0.04)}
+
+    /* Courses */
+    .courses{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .course-card{display:flex;gap:12px;align-items:flex-start}
+    .course-card img{width:90px;height:90px;border-radius:10px;object-fit:cover}
+    .course-meta{flex:1}
+    .btn-outline{border:1px solid rgba(2,6,23,0.06);padding:8px 12px;border-radius:10px;background:transparent;cursor:pointer}
+
+    /* FAQ accordion */
+    .faq-item{border-radius:10px;padding:12px;background:linear-gradient(180deg,#fff,#fbfcff);border:1px solid rgba(2,6,23,0.04);margin-bottom:10px}
+    .faq-q{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+    .faq-a{margin-top:8px;display:none;color:var(--muted)}
+
+    /* Testimonials */
+    .testimonials{position:relative;overflow:hidden;border-radius:12px;padding:16px}
+    .slides{display:flex;transition:transform .45s cubic-bezier(.2,.9,.2,1)}
+    .slide{min-width:100%;padding:18px}
+
+    /* Footer */
+    footer{margin-top:34px;padding:34px 0;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:880px){.hero{grid-template-columns:1fr;}.hero-card{order:2}.container{padding-bottom:18px}}
+
+    /* simple animation helpers */
+    .fade-up{opacity:0;transform:translateY(10px);transition:all .6s ease-out}
+    .in-view{opacity:1;transform:none}
+
+    /* small touches */
+    input,textarea{font:inherit;padding:10px;border-radius:8px;border:1px solid rgba(2,6,23,0.06)}
+    label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header class="container">
+    <div class="nav">
+      <div class="logo">
+        <div class="mark">FB</div>
+        <div>
+          <div style="font-weight:700">First Bridge Academy</div>
+          <small style="color:var(--muted)">Skills • Care • Community</small>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><button class="cta" id="enrollTop">Enroll</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-card fade-up" id="left-hero">
+        <h1 id="hero-heading">Practical courses for learners who want results — girls, teens & families</h1>
+        <p class="lead">Join short, hands-on programs in basic computing, web dev, and special needs teaching — designed to be friendly, affordable and local.</p>
+
+        <div class="grid-3">
+          <div class="card">
+            <strong>Beginner-friendly</strong>
+            <p style="color:var(--muted);margin:8px 0 0">No experience needed — step-by-step lessons and real practice.</p>
+          </div>
+          <div class="card">
+            <strong>Experienced tutors</strong>
+            <p style="color:var(--muted);margin:8px 0 0">Local instructors familiar with students' needs and contexts.</p>
+          </div>
+          <div class="card">
+            <strong>Certificate</strong>
+            <p style="color:var(--muted);margin:8px 0 0">Receive a First Bridge Academy certificate after course completion.</p>
+          </div>
+        </div>
+
+        <div class="stats" aria-hidden="true">
+          <div class="stat">+1200 Students</div>
+          <div class="stat">10+ Programs</div>
+          <div class="stat">Flexible schedules</div>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:10px">
+          <button class="cta" id="enrollBtn">Get started</button>
+          <button class="btn-outline" id="tourBtn">Take a quick tour</button>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Quick enrollment" id="enrollCard">
+        <h3 style="margin-top:0">Quick Enrollment</h3>
+        <form id="enrollForm">
+          <label for="name">Full name</label>
+          <input id="name" required placeholder="Your name" />
+          <label for="email">Email or phone</label>
+          <input id="email" required placeholder="Email or phone" />
+          <label for="program">Choose program</label>
+          <select id="program">
+            <option>Basic Computer Skills</option>
+            <option>Web Development (Beginner)</option>
+            <option>Special Needs Teaching</option>
+            <option>Summer Youth Camp</option>
+          </select>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="cta" type="submit">Submit</button>
+            <button type="button" class="btn-outline" id="reset">Reset</button>
+          </div>
+          <p id="formMsg" style="font-size:13px;color:var(--muted);margin-top:10px"></p>
+        </form>
+      </aside>
+    </section>
+
+    <section id="programs" style="margin-top:18px">
+      <h2>Popular programs</h2>
+      <div class="courses">
+        <div>
+          <article class="course-card card fade-up">
+            <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="students learning"/>
+            <div class="course-meta">
+              <h3>Basic Computer Skills</h3>
+              <p class="muted">3 weeks — hands-on — certificate</p>
+              <p style="color:var(--muted);font-size:14px;margin-top:6px">Learn file management, typing, email, web browsing, and Google tools.</p>
+              <div style="margin-top:10px"><button class="btn-outline enroll" data-course="Basic Computer Skills">Enroll</button></div>
+            </div>
+          </article>
+
+          <article class="course-card card fade-up">
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="web dev class"/>
+            <div class="course-meta">
+              <h3>Web Development (Beginner)</h3>
+              <p class="muted">6 weeks — project-based</p>
+              <p style="color:var(--muted);font-size:14px;margin-top:6px">HTML, CSS, JavaScript basics and a one-page portfolio project.</p>
+              <div style="margin-top:10px"><button class="btn-outline enroll" data-course="Web Development">Enroll</button></div>
+            </div>
+          </article>
+
+        </div>
+
+        <div>
+          <article class="course-card card fade-up">
+            <img src="https://images.unsplash.com/photo-1523289333742-bea9d2c5f1b7?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="special needs teaching"/>
+            <div class="course-meta">
+              <h3>Special Needs Teaching</h3>
+              <p class="muted">4 weeks — tailored content</p>
+              <p style="color:var(--muted);font-size:14px;margin-top:6px">Practical strategies for teachers and parents.</p>
+              <div style="margin-top:10px"><button class="btn-outline enroll" data-course="Special Needs Teaching">Enroll</button></div>
+            </div>
+          </article>
+
+          <article class="card fade-up" style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+            <h3>Why learners choose us</h3>
+            <ul style="margin:0;padding-left:18px;color:var(--muted)">
+              <li>Local, affordable classes</li>
+              <li>Practical projects, not just theory</li>
+              <li>Supportive community and follow-up</li>
+            </ul>
+            <div style="width:100%;text-align:right"><button class="cta" id="morePrograms">See full list</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" style="margin-top:28px">
+      <h2>About First Bridge Academy</h2>
+      <div class="card" style="margin-top:12px">
+        <p style="margin:0;color:var(--muted)">First Bridge Academy supports learners of all ages with short, applied training — from basic digital literacy to web development and special needs education. We focus on small classes, hands-on projects, and practical outcomes.</p>
+      </div>
+
+      <div style="margin-top:18px">
+        <h3>Frequently asked</h3>
+        <div class="faq">
+          <div class="faq-item">
+            <div class="faq-q"> <strong>Do I need prior experience?</strong> <span aria-hidden="true">+</span></div>
+            <div class="faq-a">No — many programs start from zero and include guided practice.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q"> <strong>Are certificates provided?</strong> <span aria-hidden="true">+</span></div>
+            <div class="faq-a">Yes, after completing course requirements.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q"> <strong>Do you offer support for special needs?</strong> <span aria-hidden="true">+</span></div>
+            <div class="faq-a">We run a dedicated program and parent training for this purpose.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:28px">
+      <h2>What learners say</h2>
+      <div class="testimonials card">
+        <div class="slides" id="slides">
+          <div class="slide">
+            <p><strong>Fatuma, student</strong></p>
+            <p style="color:var(--muted)">"I learned practical skills and built a portfolio — now I help my community students."</p>
+          </div>
+          <div class="slide">
+            <p><strong>Ahmed, parent</strong></p>
+            <p style="color:var(--muted)">"The special needs training gave me tools to support my child at home."</p>
+          </div>
+          <div class="slide">
+            <p><strong>Halima, teacher</strong></p>
+            <p style="color:var(--muted)">"The tutors are patient and explain concepts clearly."</p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <button class="btn-outline" id="prev">Prev</button>
+        <button class="btn-outline" id="next">Next</button>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:28px">
+      <h2>Contact & location</h2>
+      <div class="card" style="display:grid;grid-template-columns:1fr 300px;gap:18px">
+        <div>
+          <p style="color:var(--muted);margin-top:0">Questions about programs or schedules? Send us a message and we'll reply within 48 hrs.</p>
+          <form id="contactForm">
+            <label for="cname">Name</label>
+            <input id="cname" required placeholder="Your name" />
+            <label for="cmsg">Message</label>
+            <textarea id="cmsg" rows="4" required placeholder="How can we help?"></textarea>
+            <div style="margin-top:10px"><button class="cta" type="submit">Send message</button></div>
+            <p id="cmsgRes" style="color:var(--muted);font-size:13px;margin-top:8px"></p>
+          </form>
+        </div>
+        <aside style="padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fbfcff);border:1px solid rgba(2,6,23,0.04)">
+          <h4 style="margin:0">Visit us</h4>
+          <p style="color:var(--muted);margin-top:6px">First Bridge Academy — Addis area (exact location provided on enrollment)</p>
+          <p style="margin-top:12px;color:var(--muted);font-size:14px">Phone: +251 9xx xxx xxx<br/>Email: hello@firstbridge.academy</p>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>© First Bridge Academy — Skills for community</div>
+        <div style="color:var(--muted)">Designed with care • Accessibility-first</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Simple interactivity & accessibility
+    document.addEventListener('DOMContentLoaded',()=>{
+      // CTA buttons open enroll form focus
+      const enrollBtn = document.getElementById('enrollBtn');
+      const enrollTop = document.getElementById('enrollTop');
+      const enrollCard = document.getElementById('enrollCard');
+      const nameInput = document.getElementById('name');
+      [enrollBtn,enrollTop].forEach(btn=>btn.addEventListener('click',()=>{ nameInput.focus(); window.scrollTo({top:enrollCard.offsetTop-20,behavior:'smooth'}); }));
+
+      // Tour: highlight sections briefly
+      document.getElementById('tourBtn').addEventListener('click',async ()=>{
+        const ids = ['programs','about','contact'];
+        for(const id of ids){
+          const el=document.getElementById(id);
+          el.classList.add('in-view');
+          el.style.transition='box-shadow .3s';
+          el.style.boxShadow='0 10px 30px rgba(15,157,88,0.08)';
+          await new Promise(r=>setTimeout(r,700));
+          el.style.boxShadow='';
+        }
+      });
+
+      // Enroll form submit (local demo)
+      const enrollForm=document.getElementById('enrollForm');
+      enrollForm.addEventListener('submit',e=>{
+        e.preventDefault();
+        const name=document.getElementById('name').value.trim();
+        const contact=document.getElementById('email').value.trim();
+        const program=document.getElementById('program').value;
+        if(!name||!contact){document.getElementById('formMsg').innerText='Please enter name and contact.';return}
+        document.getElementById('formMsg').innerText='Thank you, '+name+" — we will contact you about "+program+" soon.";
+        enrollForm.reset();
+      });
+      document.getElementById('reset').addEventListener('click',()=>enrollForm.reset());
+
+      // Course quick enroll buttons
+      document.querySelectorAll('.enroll').forEach(b=>b.addEventListener('click',e=>{
+        const course=e.currentTarget.dataset.course;
+        document.getElementById('program').value=course;
+        window.scrollTo({top:enrollCard.offsetTop-20,behavior:'smooth'});
+        nameInput.focus();
+      }));
+
+      // FAQ accordion
+      document.querySelectorAll('.faq-item').forEach(item=>{
+        const q=item.querySelector('.faq-q');
+        const a=item.querySelector('.faq-a');
+        q.addEventListener('click',()=>{
+          const open = a.style.display === 'block';
+          document.querySelectorAll('.faq-a').forEach(x=>x.style.display='none');
+          a.style.display = open ? 'none':'block';
+        });
+      });
+
+      // Testimonials slider
+      const slides = document.getElementById('slides');
+      let idx=0; const total = slides.children.length;
+      function show(i){ slides.style.transform = 'translateX('+(-100*i)+'%)'; }
+      document.getElementById('next').addEventListener('click',()=>{ idx=(idx+1)%total; show(idx); });
+      document.getElementById('prev').addEventListener('click',()=>{ idx=(idx-1+total)%total; show(idx); });
+      setInterval(()=>{ idx=(idx+1)%total; show(idx); },6000);
+
+      // Contact form demo
+      document.getElementById('contactForm').addEventListener('submit',e=>{
+        e.preventDefault();
+        const n=document.getElementById('cname').value.trim();
+        const m=document.getElementById('cmsg').value.trim();
+        if(!n||!m){document.getElementById('cmsgRes').innerText='Please fill both fields.';return}
+        document.getElementById('cmsgRes').innerText='Thanks '+n+' — we received your message.';
+        e.target.reset();
+      });
+
+      // small reveal animation on scroll
+      const observers = document.querySelectorAll('.fade-up');
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{ if(entry.isIntersecting) entry.target.classList.add('in-view'); });
+      },{threshold:0.12});
+      observers.forEach(o=>io.observe(o));
+
+      // keyboard accessibility: allow Enter on faq questions
+      document.querySelectorAll('.faq-q').forEach(q=>{ q.tabIndex=0; q.addEventListener('keydown',e=>{ if(e.key==='Enter') q.click(); }); });
+    });
+  </script>
+</body>
+</html>
